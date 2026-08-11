@@ -22,6 +22,11 @@ class TicketPolicy
         return true;
     }
 
+    public function viewReport(User $user): bool
+    {
+        return $user->isManager();
+    }
+
     public function updateStatus(User $user, Ticket $ticket): bool
     {
         return $user->isManager()

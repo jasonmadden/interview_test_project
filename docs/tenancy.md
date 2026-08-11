@@ -20,6 +20,12 @@ Detail and status-update routes pass through `ResolveTenantTicket` after authent
 
 Dedicated Form Requests validate ticket creation and status updates. The create controller derives `organization_id`, `created_by`, and initial `open` status from the authenticated user and never mass-assigns ownership fields.
 
+## Ticket reporting
+
+The ticket report page and summary endpoint use the `viewReport` policy ability and are available only to managers. The page's recent-ticket query and the summary repository both require the authenticated user's organization ID.
+
+Summary counts are grouped with MySQL 5.7-compatible queries, normalized across all supported statuses, and cached under a key containing the organization ID. Report data therefore remains isolated even when multiple organizations request summaries.
+
 ## Verification
 
 The MySQL-backed feature suite covers tenant-scoped lists, cross-tenant `404` responses, server-derived ownership, manager/member permissions, grouped search, combined filtering, and pagination query preservation. A bootstrap-level database override prevents the suite from targeting the development database.

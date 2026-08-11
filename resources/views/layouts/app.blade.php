@@ -13,6 +13,9 @@
                 <div class="container site-header__content">
                     <a class="brand" href="{{ route('tickets.index') }}">Ticket Desk</a>
                     <div class="account">
+                        @can('viewReport', \App\Models\Ticket::class)
+                            <a class="button button--quiet" href="{{ route('reports.tickets.index') }}">Ticket report</a>
+                        @endcan
                         <div class="account__details">
                             <strong>{{ auth()->user()->name }}</strong>
                             <span>{{ auth()->user()->organization->name }} · {{ ucfirst(auth()->user()->role) }}</span>
